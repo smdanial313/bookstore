@@ -1,0 +1,58 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>پنل کاربری</h4>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'user_profile' %}" class="list-group-item list-group-item-action">📋 اطلاعات شخصی</a>
+                    <a href="{% url 'edit_profile' %}" class="list-group-item list-group-item-action active">✏️ ویرایش پروفایل</a>
+                    <a href="{% url 'change_password' %}" class="list-group-item list-group-item-action">🔒 تغییر رمز عبور</a>
+                    <a href="{% url 'order_list' %}" class="list-group-item list-group-item-action">📦 سفارشات من</a>
+                    <a href="{% url 'my_library' %}" class="list-group-item list-group-item-action">📚 کتابخانه من</a>
+                    <a href="{% url 'ticket_list' %}" class="list-group-item list-group-item-action">🎫 تیکت‌های من</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>✏️ ویرایش اطلاعات شخصی</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">نام</label>
+                            <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نام خانوادگی</label>
+                            <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ایمیل</label>
+                            <input type="email" name="email" class="form-control" value="{{ user.email }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">تلفن</label>
+                            <input type="text" name="phone" class="form-control" value="{{ user.phone }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">آدرس</label>
+                            <textarea name="address" class="form-control" rows="3">{{ user.address }}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                        <a href="{% url 'user_profile' %}" class="btn btn-secondary">انصراف</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

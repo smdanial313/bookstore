@@ -1,0 +1,40 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h3>💰 درگاه پرداخت</h3>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-center">سفارش شماره: {{ order.id }}</h5>
+                    <p class="text-center">مبلغ قابل پرداخت: <strong>{{ order.final_amount }} تومان</strong></p>
+                    <hr>
+                    
+                    <div class="alert alert-info text-center">
+                        <strong>🔒 محیط آزمایشی</strong><br>
+                        این درگاه صرفاً برای تست پروژه دانشگاهی راه‌اندازی شده است.
+                    </div>
+                    
+                    <form method="post" action="{% url 'simulate_payment' %}">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2">
+                            <button type="submit" name="payment_status" value="success" class="btn btn-success btn-lg">
+                                ✅ پرداخت موفق
+                            </button>
+                            <button type="submit" name="payment_status" value="failed" class="btn btn-danger btn-lg">
+                                ❌ پرداخت ناموفق
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="{% url 'view_cart' %}" class="btn btn-secondary">بازگشت به سبد خرید</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

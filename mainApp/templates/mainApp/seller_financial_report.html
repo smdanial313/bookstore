@@ -1,0 +1,91 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>📊 گزارشات مالی فروشنده</h2>
+    <p class="text-muted">خوش آمدی {{ user.username }}!</p>
+    
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">کل فروش</h5>
+                    <h3>{{ total_sales|floatformat:0 }} تومان</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">کارمزد سایت (10%)</h5>
+                    <h3>{{ total_commission|floatformat:0 }} تومان</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">مبلغ قابل تسویه</h5>
+                    <h3>{{ total_net|floatformat:0 }} تومان</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">تعداد کل سفارشات</h5>
+                    <h3>{{ total_orders }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>فروش ماه جاری</h5>
+                </div>
+                <div class="card-body">
+                    <h4>{{ monthly_sales|floatformat:0 }} تومان</h4>
+                    <p>کارمزد: {{ monthly_commission|floatformat:0 }} تومان</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>فروش روزانه (7 روز گذشته)</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>تاریخ</th>
+                        <th>تعداد سفارشات</th>
+                        <th>مبلغ فروش</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in daily_data %}
+                    <tr>
+                        <td>{{ data.date }}</td>
+                        <td>{{ data.orders_count }}</td>
+                        <td>{{ data.sales|floatformat:0 }} تومان\n                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">هیچ فروشی ثبت نشده است.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+    <a href="{% url 'seller_dashboard' %}" class="btn btn-secondary">🔙 بازگشت به داشبورد فروشنده</a>
+    <a href="/" class="btn btn-primary">🏠 بازگشت به فروشگاه</a>
+</div>
+</div>
+{% endblock %}

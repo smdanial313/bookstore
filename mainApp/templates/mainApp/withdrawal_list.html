@@ -1,0 +1,50 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>💰 درخواست‌های تسویه حساب</h2>
+        <a href="{% url 'withdrawal_create' %}" class="btn btn-primary">➕ درخواست جدید</a>
+    </div>
+    
+    {% if requests %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>مبلغ</th>
+                <th>شماره حساب</th>
+                <th>وضعیت</th>
+                <th>تاریخ ثبت</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req.amount }} تومان</td>
+                <td>{{ req.bank_account }}</td>
+                <td>
+                    {% if req.status == 'pending' %}
+                        <span class="badge bg-warning">در انتظار بررسی</span>
+                    {% elif req.status == 'approved' %}
+                        <span class="badge bg-info">تأیید شده</span>
+                    {% elif req.status == 'paid' %}
+                        <span class="badge bg-success">پرداخت شده</span>
+                    {% else %}
+                        <span class="badge bg-danger">رد شده</span>
+                    {% endif %}
+                 </td>
+                <td>{{ req.created_at|date:"Y/m/d" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">هیچ درخواستی ثبت نکرده‌اید.</div>
+    {% endif %}
+    
+    <div class="mt-4">
+    <a href="{% url 'seller_dashboard' %}" class="btn btn-secondary">🔙 بازگشت به داشبورد فروشنده</a>
+    <a href="{% url 'seller_financial_report' %}" class="btn btn-info">📊 گزارشات مالی</a>
+</div>
+</div>
+{% endblock %}

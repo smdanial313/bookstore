@@ -1,0 +1,68 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>جزئیات سفارش #{{ order.id }}</h2>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <strong>وضعیت سفارش:</strong>
+                    {% if order.status == 'pending' %}
+                        <span class="badge bg-warning">در انتظار پرداخت</span>
+                    {% elif order.status == 'paid' %}
+                        <span class="badge bg-success">پرداخت شده</span>
+                    {% elif order.status == 'failed' %}
+                        <span class="badge bg-danger">ناموفق</span>
+                    {% else %}
+                        <span class="badge bg-info">{{ order.status }}</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if order.tracking_code %}
+                    <p><strong>کد پیگیری:</strong> {{ order.tracking_code }}</p>
+                    {% endif %}
+                    <p><strong>تاریخ ثبت:</strong> {{ order.created_at|date:"Y/m/d H:i" }}</p>
+                    <hr>
+                    <h5>اطلاعات ارسال</h5>
+                    <p><strong>نام:</strong> {{ order.full_name }}</p>
+                    <p><strong>آدرس:</strong> {{ order.address }}</p>
+                    <p><strong>تلفن:</strong> {{ order.phone }}</p>
+                    <p><strong>کد پستی:</strong> {{ order.postal_code }}</p>
+                    <hr>
+                    <h5>کالاهای سفارش</h5>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>کتاب</th>
+                                <th>تعداد</th>
+                                <th>قیمت واحد</th>
+                                <th>جمع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                            <tr>
+                                <td>{{ item.book.title }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.price }} تومان\n                                <td>{{ item.quantity|add:0 }} تومان
+                            <tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr><td colspan="3"><strong>جمع کل</strong></td><td><strong>{{ order.total_amount }} تومان</strong></td></tr>
+                            {% if order.discount_amount > 0 %}
+                            <tr><td colspan="3"><strong>تخفیف</strong></td><td><strong>-{{ order.discount_amount }} تومان</strong></td></tr>
+                            {% endif %}
+                            <tr><td colspan="3"><strong>قابل پرداخت</strong></td><td><strong>{{ order.final_amount }} تومان</strong></td></tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            
+            <a href="/" class="btn btn-primary">بازگشت به فروشگاه</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

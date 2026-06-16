@@ -1,0 +1,67 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>{{ ticket.title }}</h3>
+                    <small class="text-muted">
+                        ارسال شده توسط {{ ticket.user.username }} در {{ ticket.created_at|date:"Y/m/d H:i" }}
+                        | وضعیت: 
+                        {% if ticket.status == 'pending' %}
+                            <span class="badge bg-warning">در انتظار پاسخ</span>
+                        {% elif ticket.status == 'answered' %}
+                            <span class="badge bg-info">پاسخ داده شده</span>
+                        {% else %}
+                            <span class="badge bg-secondary">بسته شده</span>
+                        {% endif %}
+                    </small>
+                </div>
+                <div class="card-body">
+                    <p>{{ ticket.message }}</p>
+                </div>
+            </div>
+            
+            <h4>پاسخ‌ها</h4>
+            {% for reply in ticket.replies.all %}
+            <div class="card mb-3 {% if reply.user.role == 'admin' %}border-primary{% endif %}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>
+                            {% if reply.user.role == 'admin' %}
+                                📌 ادمین
+                            {% else %}
+                                {{ reply.user.username }}
+                            {% endif %}
+                        </strong>
+                        <small>{{ reply.created_at|date:"Y/m/d H:i" }}</small>
+                    </div>
+                    <p class="mt-2">{{ reply.message }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert alert-info">هنوز پاسخی داده نشده است.</div>
+            {% endfor %}
+            
+            {% if user.role == 'admin' and ticket.status != 'closed' %}
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5>پاسخ به تیکت</h5>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <textarea name="message" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">ارسال پاسخ</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+            
+            <a href="{% url 'ticket_list' %}" class="btn btn-secondary mt-3">🔙 بازگشت</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

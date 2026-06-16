@@ -1,0 +1,56 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>📚 کتابخانه شخصی من</h2>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if purchases %}
+        <div class="row">
+            {% for purchase in purchases %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if purchase.book.image %}
+                        <img src="{{ purchase.book.image.url }}" class="card-img-top" alt="{{ purchase.book.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light text-center p-5">بدون عکس</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ purchase.book.title }}</h5>
+                        <p class="card-text text-muted">{{ purchase.book.author }}</p>
+                        <p class="card-text">
+                            <small>تاریخ خرید: {{ purchase.purchase_date|date:"Y/m/d" }}</small><br>
+                            <small>
+                                تعداد دانلود: {{ purchase.download_count }} / {{ purchase.book.max_download_limit }}
+                            </small>
+                        </p>
+                        {% if purchase.can_download %}
+                            <a href="{% url 'download_digital_book' purchase.id %}" class="btn btn-success">
+                                ⬇️ دانلود ({{ purchase.book.file_format|upper }})
+                            </a>
+                        {% else %}
+                            <button class="btn btn-secondary" disabled>
+                                ❌ محدودیت دانلود تمام شد
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            شما هیچ کتاب الکترونیکی خریداری نکرده‌اید.
+        </div>
+    {% endif %}
+    
+    <a href="/" class="btn btn-primary">بازگشت به فروشگاه</a>
+</div>
+{% endblock %}

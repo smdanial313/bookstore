@@ -1,0 +1,83 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<!-- Hero Section / بنر بالای صفحه -->
+<div class="hero-section">
+    <div class="container text-center py-5">
+        <h1>به کتاب‌سرای آفتاب خوش آمدید</h1>
+        <p>بیش از ۱۰,۰۰۰ عنوان کتاب در موضوعات مختلف</p>
+        <a href="#books" class="btn btn-light btn-lg mt-3">📚 مشاهده کتاب‌ها</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="text-center mb-4">📚 فروشگاه کتاب</h2>
+    
+    <!-- فرم جستجو و فیلتر -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control" placeholder="جستجوی عنوان یا نویسنده..." value="{{ search_query }}">
+                </div>
+                <div class="col-md-2">
+                    <select name="category" class="form-select">
+                        <option value="">همه دسته‌ها</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>
+                                {{ cat.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="min_price" class="form-control" placeholder="حداقل قیمت" value="{{ min_price }}">
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="max_price" class="form-control" placeholder="حداکثر قیمت" value="{{ max_price }}">
+                </div>
+                <div class="col-md-2">
+                    <select name="sort" class="form-select">
+                        <option value="">مرتب‌سازی</option>
+                        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>قیمت (کم به زیاد)</option>
+                        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>قیمت (زیاد به کم)</option>
+                        <option value="title_asc" {% if sort_by == 'title_asc' %}selected{% endif %}>عنوان (الفبا)</option>
+                    </select>
+                </div>
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- نمایش کتاب‌ها -->
+    <div class="row" id="books">
+        {% if books %}
+            {% for book in books %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    {% if book.image %}
+                        <img src="{{ book.image.url }}" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light text-center p-5">بدون عکس</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+                        <p class="card-text text-muted">{{ book.author }}</p>
+                        <p class="card-text text-success fw-bold">{{ book.price }} تومان</p>
+                        <a href="{% url 'book_detail' book.id %}" class="btn btn-primary btn-sm">مشاهده جزئیات</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    کتابی با این مشخصات یافت نشد.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

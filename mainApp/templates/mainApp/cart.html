@@ -1,0 +1,85 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>🛒 سبد خرید</h2>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if cart.items.all %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>کتاب</th>
+                    <th>قیمت</th>
+                    <th>تعداد</th>
+                    <th>جمع</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart.items.all %}
+                <tr>
+                    <td>{{ item.book.title }}</td>
+                    <td>{{ item.book.price }} تومان\n                    <td>
+                        <form method="post" action="{% url 'update_cart_item' item.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width:70px;">
+                            <button type="submit" class="btn btn-sm btn-secondary">بروزرسانی</button>
+                        </form>
+                    </td>
+                    <td>{{ item.get_total_price }} تومان\n                    <td>
+                        <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-sm btn-danger">حذف</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>جمع کل</strong></td>
+                    <td colspan="2"><strong>{{ cart.get_total_price }} تومان</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <!-- بخش کد تخفیف -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                {% if cart.applied_coupon %}
+                    <div class="alert alert-success">
+                        <strong>کد تخفیف اعمال شده: {{ cart.applied_coupon.coupon.code }}</strong>
+                        <a href="{% url 'remove_coupon' %}" class="btn btn-sm btn-danger float-start">حذف</a>
+                        <div class="clearfix"></div>
+                    </div>
+                    <p>تخفیف: -{{ cart.get_coupon_discount }} تومان</p>
+                    <p><strong>قیمت نهایی: {{ cart.get_final_price }} تومان</strong></p>
+                {% else %}
+                    <form method="post" action="{% url 'apply_coupon' %}" class="row g-2">
+                        {% csrf_token %}
+                        <div class="col-auto">
+                            <input type="text" name="coupon_code" class="form-control" placeholder="کد تخفیف" required>
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-success">اعمال کد تخفیف</button>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{% url 'checkout' %}" class="btn btn-success">💰 تکمیل خرید</a>
+            <a href="/" class="btn btn-secondary">بازگشت به فروشگاه</a>
+        </div>
+    {% else %}
+        <p>🛒 سبد خرید شما خالی است.</p>
+        <a href="/" class="btn btn-primary">بازگشت به فروشگاه</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+[
+    {
+        "title": "داستان راستان",
+        "author": "مرتضی مطهری",
+        "no_of_pages": 280,
+        "price": 125000,
+        "category_name": "مذهبی",
+        "stock": 15
+    },
+    {
+        "title": "بوستان سعدی",
+        "author": "سعدی شیرازی",
+        "no_of_pages": 310,
+        "price": 150000,
+        "category_name": "ادبیات فارسی",
+        "stock": 22
+    },
+    {
+        "title": "گلستان سعدی",
+        "author": "سعدی شیرازی",
+        "no_of_pages": 270,
+        "price": 140000,
+        "category_name": "ادبیات فارسی",
+        "stock": 18
+    },
+    {
+        "title": "حماسه حسینی",
+        "author": "مرتضی مطهری",
+        "no_of_pages": 450,
+        "price": 210000,
+        "category_name": "مذهبی",
+        "stock": 10
+    },
+    {
+        "title": "آئین زندگی (اخلاق کاربردی)",
+        "author": "احمد حسین شریفی",
+        "no_of_pages": 352,
+        "price": 185000,
+        "category_name": "اخلاقی",
+        "stock": 12
+    }
+]

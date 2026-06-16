@@ -1,0 +1,73 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>پنل کاربری</h4>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'user_profile' %}" class="list-group-item list-group-item-action active">📋 اطلاعات شخصی</a>
+                    <a href="{% url 'edit_profile' %}" class="list-group-item list-group-item-action">✏️ ویرایش پروفایل</a>
+                    <a href="{% url 'change_password' %}" class="list-group-item list-group-item-action">🔒 تغییر رمز عبور</a>
+                    <a href="{% url 'order_list' %}" class="list-group-item list-group-item-action">📦 سفارشات من</a>
+                    <a href="{% url 'my_library' %}" class="list-group-item list-group-item-action">📚 کتابخانه من</a>
+                    <a href="{% url 'ticket_list' %}" class="list-group-item list-group-item-action">🎫 تیکت‌های من</a>
+<a href="{% url 'wishlist_list' %}" class="list-group-item list-group-item-action">❤️ علاقه‌مندی‌ها</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>اطلاعات شخصی</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th style="width: 150px;">نام کاربری:</th>
+                            <td>{{ user.username }}</td>
+                        </tr>
+                        <tr>
+                            <th>نام:</th>
+                            <td>{{ user.first_name|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <th>نام خانوادگی:</th>
+                            <td>{{ user.last_name|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <th>ایمیل:</th>
+                            <td>{{ user.email|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <th>تلفن:</th>
+                            <td>{{ user.phone|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <th>آدرس:</th>
+                            <td>{{ user.address|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <th>نقش:</th>
+                            <td>
+                                {% if user.role == 'buyer' %}خریدار
+                                {% elif user.role == 'seller' %}فروشنده
+                                {% elif user.role == 'admin' %}ادمین
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>تاریخ عضویت:</th>
+                            <td>{{ user.date_joined|date:"Y/m/d" }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

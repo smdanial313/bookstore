@@ -1,0 +1,52 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>📊 داشبورد فروشنده</h2>
+    <p>خوش آمدی {{ user.username }}!</p>
+    
+    <div class="mb-4">
+        <a href="{% url 'add_book_seller' %}" class="btn btn-success">➕ افزودن کتاب جدید</a>
+    </div>
+    
+    <h4>📚 کتاب‌های من</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>عنوان</th>
+                <th>نویسنده</th>
+                <th>قیمت</th>
+                <th>موجودی</th>
+                <th>دسته‌بندی</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.price }} تومان</td>
+                <td>{{ book.stock }}</td>
+                <td>{{ book.category.name }}</td>
+                <td>
+                    <a href="/admin/mainApp/book/{{ book.id }}/change/" class="btn btn-sm btn-warning">✏️ ویرایش</a>
+                    <a href="/admin/mainApp/book/{{ book.id }}/delete/" class="btn btn-sm btn-danger">🗑️ حذف</a>
+                 </td>
+             </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">هیچ کتابی ثبت نکرده‌اید.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="mt-4">
+        <a href="{% url 'seller_financial_report' %}" class="btn btn-info">📊 گزارشات مالی</a>
+        <a href="{% url 'withdrawal_create' %}" class="btn btn-warning">💰 درخواست تسویه</a>
+        <a href="{% url 'withdrawal_request_list' %}" class="btn btn-secondary">📋 لیست درخواست‌ها</a>
+        <a href="/" class="btn btn-primary">🏠 بازگشت به فروشگاه</a>
+    </div>
+</div>
+{% endblock %}

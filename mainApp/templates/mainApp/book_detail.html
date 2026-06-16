@@ -1,0 +1,93 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-5">
+            {% if book.image %}
+                <img src="{{ book.image.url }}" class="img-fluid rounded" alt="{{ book.title }}">
+            {% else %}
+                <div class="bg-light p-5 text-center rounded">بدون عکس</div>
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            <h2>{{ book.title }}</h2>
+            <p class="text-muted">✍️ نویسنده: {{ book.author }}</p>
+            <p>📄 تعداد صفحات: {{ book.no_of_pages }}</p>
+<p>📚 دسته‌بندی: {{ book.category.name }}</p>
+<h3 class="text-success mt-3">{{ book.price }} تومان</h3>
+
+{% if book.stock > 0 %}
+    <p class="text-success mt-2">✅ موجودی: {{ book.stock }} عدد</p>
+    <form method="post" action="{% url 'add_to_cart' book.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary btn-lg mt-3">➕ افزودن به سبد خرید</button>
+<a href="{% url 'wishlist_add' book.id %}" class="btn btn-outline-danger btn-lg mt-3">
+    ❤️ افزودن به علاقه‌مندی‌ها
+</a>
+    </form>
+{% else %}
+    <p class="text-danger mt-2">❌ ناموجود</p>
+    <button class="btn btn-secondary btn-lg mt-3" disabled>❌ ناموجود - قابل خرید نیست</button>
+{% endif %}
+            <a href="/" class="btn btn-secondary mt-3">🔙 بازگشت به فروشگاه</a>
+        </div>
+    </div>
+
+    <!-- بخش نظرات -->
+    <div class="mt-5">
+        <h4>💬 نظرات کاربران</h4>
+        <hr>
+        
+        {% if user.is_authenticated %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>ثبت نظر شما</h5>
+                <form method="post" action="{% url 'add_review' book.id %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">امتیاز شما (1 تا 5)</label>
+                        <select name="rating" class="form-select" style="width: auto;">
+                            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                            <option value="4">⭐⭐⭐⭐ 4</option>
+                            <option value="3">⭐⭐⭐ 3</option>
+                            <option value="2">⭐⭐ 2</option>
+                            <option value="1">⭐ 1</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">متن نظر</label>
+                        <textarea name="comment" class="form-control" rows="3" placeholder="نظر خود را بنویسید..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">ارسال نظر</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            برای ثبت نظر <a href="{% url 'login' %}">وارد شوید</a>
+        </div>
+        {% endif %}
+        
+        <!-- نمایش نظرات -->
+        {% for review in book.reviews.all %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ review.user.username }}</strong>
+                    <span class="text-warning">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= review.rating %}⭐{% else %}☆{% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+                <p class="mt-2">{{ review.comment }}</p>
+                <small class="text-muted">{{ review.created_at|date:"Y/m/d" }}</small>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">هنوز نظری ثبت نشده است. اولین نفری باشید که نظر می‌دهید!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

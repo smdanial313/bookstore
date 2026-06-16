@@ -1,0 +1,52 @@
+{% extends 'mainApp/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>❤️ علاقه‌مندی‌های من</h2>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if wishlist_items %}
+        <div class="row">
+            {% for item in wishlist_items %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    {% if item.book.image %}
+                        <img src="{{ item.book.image.url }}" class="card-img-top" alt="{{ item.book.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top bg-light text-center p-5">بدون عکس</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item.book.title }}</h5>
+                        <p class="card-text text-muted">{{ item.book.author }}</p>
+                        <p class="card-text text-success fw-bold">{{ item.book.price }} تومان</p>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'book_detail' item.book.id %}" class="btn btn-primary btn-sm">مشاهده</a>
+                            <a href="{% url 'wishlist_remove' item.book.id %}?next=wishlist_list" class="btn btn-danger btn-sm">حذف</a>
+                        </div>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        اضافه شده در: {{ item.added_at|date:"Y/m/d" }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <p>شما هیچ کتابی به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>
+            <a href="/" class="btn btn-primary">رفتن به فروشگاه</a>
+        </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="{% url 'user_profile' %}" class="btn btn-secondary">🔙 بازگشت به پنل کاربری</a>
+    </div>
+</div>
+{% endblock %}
